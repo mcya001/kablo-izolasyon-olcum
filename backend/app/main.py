@@ -27,7 +27,7 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 app.mount("/files/data", StaticFiles(directory=DATA_DIR), name="data")
 app.mount("/files/outputs", StaticFiles(directory=OUTPUT_DIR), name="outputs")
 
-# shortcut: tek operatör varsayımı; son sonuçlar bellekte tutulur ve pyplot iş parçacığı güvenli
+# kısayol: tek operatör varsayımı; son sonuçlar bellekte tutulur ve pyplot iş parçacığı güvenli
 # değildir. Çok kullanıcılı kullanımda oturum bazlı durum ve çizim için kilit gerekir.
 state = {"calibration": None, "measurement": None, "measurement_stem": None, "capture_index": dict.fromkeys(KINDS, 0)}
 

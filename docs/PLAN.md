@@ -12,9 +12,9 @@ Kapsam: ölçüm görüntüleri `cable_1.jpeg`, `cable_2.jpeg` ve `cable_3.jpg` 
 | 1 | Kalibrasyon çekirdeği | core/geometry.py, core/calibration.py, core/visualize.py, calibration.json, kalibrasyon grafiği | Kalibrasyon modülü eklendi | 11:05 | Tamamlandı |
 | 2 | Som telli ölçüm çekirdeği | core/measurement.py, core/visualize.py, measurement.json, açıklamalı görsel | Som telli kablo ölçüm modülü eklendi | 11:40 | Tamamlandı |
 | 3 | FastAPI arka uç | app/main.py, app/schemas.py, app/settings.py | FastAPI arka uç servisleri eklendi | 11:52 | Tamamlandı |
-| 4 | React operatör arayüzü | frontend/src (Kalibrasyon ve Ölçüm ekranları) | React operatör arayüzü eklendi | 12:00 | Paralel oturumda |
-| 5 | Docker ve testler (bonus) | Dockerfile'lar, docker-compose.yml, backend/tests | Docker desteği eklendi; Birim testleri eklendi | 12:05 | Sekme 2'de (Docker ve backend/tests) |
-| 6 | README ve örnek çıktılar | README.md, examples/ | README ve örnek çıktılar eklendi | 12:10 | examples/ eklendi ("Örnek çıktılar eklendi"); README bölümleri bekliyor |
+| 4 | React operatör arayüzü | frontend/src (Kalibrasyon ve Ölçüm ekranları) | React operatör arayüzü eklendi | 12:00 | Tamamlandı |
+| 5 | Docker ve testler (bonus) | Dockerfile'lar, docker-compose.yml, backend/tests | Docker desteği eklendi; Birim testleri eklendi | 12:05 | Tamamlandı (Docker çalıştırılarak doğrulanmadı) |
+| 6 | README ve örnek çıktılar | README.md, examples/ | README ve örnek çıktılar eklendi | 12:10 | Tamamlandı |
 
 Süre sıkışırsa Aşama 5 atlanır ve Aşama 6 kısaltılır; Aşama 1-4 ve README korunur.
 
@@ -84,15 +84,15 @@ Uygulama notları: yanıtlar `calibrate()` ve `measure_cable()` çıktısıdır,
 Kurulum, çalıştırma (yerel ve Docker), yöntemler, varsayımlar, sınırlılıklar, örnek sonuçlar.
 
 ## Teslim kontrol listesi
-- [ ] GitHub repo bağlantısı (erişime açık)
-- [ ] Çalışan React + FastAPI uygulaması (kalibrasyon -> ölçüm akışı)
-- [ ] README (kurulum, çalıştırma, yöntemler, varsayımlar)
-- [ ] Örnek çıktılar: calibration.json, measurement.json, kalibrasyon grafiği, açıklamalı kablo görseli
-- [ ] Kısa demo ve açıklama
-- [ ] Bonus: Dockerfile / docker-compose.yml, CSV raporu, test dosyaları
+- [x] GitHub repo bağlantısı (erişime açık)
+- [x] Çalışan React + FastAPI uygulaması (kalibrasyon -> ölçüm akışı; üç kablo görüntüsüyle uçtan uca denendi)
+- [x] README (kurulum, çalıştırma, yöntemler, varsayımlar)
+- [x] Örnek çıktılar: calibration.json, measurement.json, kalibrasyon grafiği, açıklamalı kablo görseli
+- [x] Kısa demo ve açıklama (yerel demo: http://localhost:5173)
+- [x] Bonus: Dockerfile / docker-compose.yml, CSV raporu, test dosyaları (Docker çalıştırılarak doğrulanmadı)
 
 ## Riskler ve varsayımlar
-- **Çözünürlük farkı:** Kalibrasyon görüntüleri 2560x2560, kablo görüntüleri 2048x2048. Aynı görüş alanı varsayımıyla ölçek 1.25 ile düzeltilir; Aşama 2'de toz lekeleriyle sayısal olarak doğrulanacak.
+- **Çözünürlük farkı:** Kalibrasyon görüntüleri 2560x2560, kablo görüntüleri 2048x2048. Aynı görüş alanı varsayımıyla ölçek 1.25 ile düzeltilir; Aşama 2'de toz lekeleriyle sayısal olarak doğrulandı (s = 0.80008 ve 0.80000).
 - **Perspektif:** Kamera tam dik değil, halkanın iç duvarı gri görünüyor; bu yüzden eşik seçimi kritik.
 - **Yükseklik farkı:** Kalibrasyon kartı ile ölçülen yüzey aynı düzlemde değil (cam kalınlığı, numune yüksekliği), bu küçük bir ölçek hatası doğurur. Gerçek sistemde telesentrik lens kullanılması ya da kartın numune yüzeyiyle aynı yüksekliğe konması önerilir.
 - **Lens distorsiyonu:** Tek bir mm/piksel katsayısı kullanıldığı için ihmal edildi; ileride satranç tahtası deseniyle kamera kalibrasyonu eklenebilir.
