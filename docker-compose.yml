@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      DATA_DIR: /app/data
+      OUTPUT_DIR: /app/outputs
+    volumes:
+      - ./data:/app/data:ro       # örnek görüntüler (salt okunur)
+      - ./outputs:/app/outputs    # calibration.json, raporlar, yüklenen dosyalar
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
