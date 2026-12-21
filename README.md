@@ -105,3 +105,5 @@ docker compose up --build
 - API: `http://localhost:8000`
 
 `data/` klasörü konteynere salt okunur, `outputs/` klasörü yazılabilir birim olarak bağlanır. Arka uç bu yolları `DATA_DIR` ve `OUTPUT_DIR` ortam değişkenlerinden okur.
+
+> **Not:** Docker yapılandırması gözden geçirildi ancak geliştirme makinesinde Docker kurulu olmadığı için çalıştırılarak doğrulanamadı.
