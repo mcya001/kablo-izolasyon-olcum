@@ -14,7 +14,7 @@ Kapsam: ölçüm görüntüleri `cable_1.jpeg`, `cable_2.jpeg` ve `cable_3.jpg` 
 | 3 | FastAPI arka uç | app/main.py, app/schemas.py, app/settings.py | FastAPI arka uç servisleri eklendi | 11:52 | Bekliyor |
 | 4 | React operatör arayüzü | frontend/src (Kalibrasyon ve Ölçüm ekranları) | React operatör arayüzü eklendi | 12:00 | Paralel oturumda |
 | 5 | Docker ve testler (bonus) | Dockerfile'lar, docker-compose.yml, backend/tests | Docker desteği eklendi; Birim testleri eklendi | 12:05 | Sekme 2'de (Docker ve backend/tests) |
-| 6 | README ve örnek çıktılar | README.md, examples/ | README ve örnek çıktılar eklendi | 12:10 | Bekliyor |
+| 6 | README ve örnek çıktılar | README.md, examples/ | README ve örnek çıktılar eklendi | 12:10 | examples/ eklendi ("Örnek çıktılar eklendi"); README bölümleri bekliyor |
 
 Süre sıkışırsa Aşama 5 atlanır ve Aşama 6 kısaltılır; Aşama 1-4 ve README korunur.
 

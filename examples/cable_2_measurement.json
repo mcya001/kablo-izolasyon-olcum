@@ -1,0 +1,64 @@
+{
+  "section_id": "CABLE_2",
+  "section_date": "2026-12-21",
+  "cable_type": "som_telli",
+  "image_name": "cable_2.jpeg",
+  "image_size_px": [
+    2048,
+    2048
+  ],
+  "calibration": {
+    "method": "linear_regression",
+    "mm_per_pixel": 0.0271936,
+    "intercept_b_mm": 0.10477,
+    "resolution_scale": 1.25,
+    "scale_note": "Görüntü 2048x2048, kalibrasyon 2560x2560: aynı görüş alanı varsayımıyla mm/piksel 1.25 ile ölçeklendi.",
+    "calibration_image": "calibration_1.jpeg"
+  },
+  "outer_center_px": [
+    1176.23,
+    1185.77
+  ],
+  "inner_center_px": [
+    1174.57,
+    1188.23
+  ],
+  "outer_diameter_px": 912.133,
+  "inner_diameter_px": 557.63,
+  "outer_diameter_mm": 24.909,
+  "inner_diameter_mm": 15.0592,
+  "eccentricity_px": 2.96681,
+  "eccentricity_mm": 0.0806784,
+  "min_thickness_angle_deg": 237.5,
+  "n_measurements": 6,
+  "measurement_angles_deg": [
+    237.5,
+    297.5,
+    357.5,
+    57.5,
+    117.5,
+    177.5
+  ],
+  "thickness_measurements_mm": [
+    4.80721,
+    4.88959,
+    4.97703,
+    4.95739,
+    5.01115,
+    4.86817
+  ],
+  "min_thickness_mm": 4.80721,
+  "max_thickness_mm": 5.01115,
+  "mean_thickness_mm": 4.91842,
+  "threshold": {
+    "otsu_t1": 132.0,
+    "otsu_t2": 53.0,
+    "darker_fraction": 0.93462,
+    "thick_gray_fraction": 0.0526544,
+    "two_stage": true
+  },
+  "warnings": [
+    "Görüntü 2048x2048, kalibrasyon 2560x2560: aynı görüş alanı varsayımıyla mm/piksel 1.25 ile ölçeklendi."
+  ],
+  "created_at": "2026-12-21T11:34:59"
+}

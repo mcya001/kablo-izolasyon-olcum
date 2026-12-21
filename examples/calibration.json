@@ -1,0 +1,111 @@
+{
+  "image_name": "calibration_1.jpeg",
+  "image_size_px": [
+    2560,
+    2560
+  ],
+  "target_name": "CS-6T",
+  "selected_method": "linear_regression",
+  "circles": [
+    {
+      "true_mm": 6.35,
+      "diameter_px": 287.232,
+      "center_px": [
+        1444.97,
+        818.251
+      ],
+      "circularity": 0.899104,
+      "fit_rms_px": 0.266608,
+      "cut_by_border": false
+    },
+    {
+      "true_mm": 9.53,
+      "diameter_px": 432.927,
+      "center_px": [
+        1006.88,
+        876.391
+      ],
+      "circularity": 0.897702,
+      "fit_rms_px": 0.275989,
+      "cut_by_border": false
+    },
+    {
+      "true_mm": 12.7,
+      "diameter_px": 579.12,
+      "center_px": [
+        349.423,
+        926.872
+      ],
+      "circularity": 0.897235,
+      "fit_rms_px": 0.332482,
+      "cut_by_border": false
+    }
+  ],
+  "mean_ratio": {
+    "mm_per_pixel": 0.0220168,
+    "std": 8.89219e-05,
+    "k_values": [
+      0.0221076,
+      0.022013,
+      0.0219298
+    ],
+    "mae_mm": 0.0260273,
+    "rmse_mm": 0.0327515,
+    "max_error_pct": 0.410595,
+    "per_circle": [
+      {
+        "true_mm": 6.35,
+        "predicted_mm": 6.32393,
+        "abs_error_mm": 0.0260728,
+        "error_pct": 0.410595
+      },
+      {
+        "true_mm": 9.53,
+        "predicted_mm": 9.53166,
+        "abs_error_mm": 0.00165584,
+        "error_pct": 0.017375
+      },
+      {
+        "true_mm": 12.7,
+        "predicted_mm": 12.7504,
+        "abs_error_mm": 0.0503532,
+        "error_pct": 0.396482
+      }
+    ]
+  },
+  "linear_regression": {
+    "slope_a": 0.0217549,
+    "intercept_b_mm": 0.10477,
+    "r_squared": 0.999996,
+    "mae_mm": 0.00463072,
+    "rmse_mm": 0.00491162,
+    "max_error_pct": 0.0728864,
+    "per_circle": [
+      {
+        "true_mm": 6.35,
+        "predicted_mm": 6.35348,
+        "abs_error_mm": 0.00347897,
+        "error_pct": 0.0547869
+      },
+      {
+        "true_mm": 9.53,
+        "predicted_mm": 9.52305,
+        "abs_error_mm": 0.00694608,
+        "error_pct": 0.0728864
+      },
+      {
+        "true_mm": 12.7,
+        "predicted_mm": 12.7035,
+        "abs_error_mm": 0.00346711,
+        "error_pct": 0.0273001
+      }
+    ],
+    "origin_fit": {
+      "k_reg": 0.0219798,
+      "mae_mm": 0.0266622,
+      "rmse_mm": 0.0282247,
+      "max_error_pct": 0.577899
+    }
+  },
+  "created_at": "2026-12-21T11:34:56"
+}
