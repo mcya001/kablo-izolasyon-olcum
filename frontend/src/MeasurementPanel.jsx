@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { api, fmt, useAction, withStamp, METHODS } from './api.js'
+import { api, fmt, profileScale, useAction, withStamp, METHODS } from './api.js'
 import ImageSource, { Figure } from './ImageSource.jsx'
 
 const MIN_N = 6
@@ -118,18 +118,20 @@ export default function MeasurementPanel({ cal, onReloadCal, onGoCalibrate }) {
 
 function ActiveCalibration({ cal, onReload, onGoCalibrate }) {
   const d = cal.data
+  const s = d && profileScale(d)
+  const savedAt = d?.created_at
   return (
     <section className={`group calibration-box ${cal.status}`}>
       <h3>Aktif kalibrasyon profili</h3>
       {cal.status === 'loading' && <p className="hint">Profil yükleniyor...</p>}
       {cal.status === 'ok' && (
         <dl className="metrics compact">
-          <div><dt>Yöntem</dt><dd>{METHODS[d.method] ?? d.method}</dd></div>
-          <div><dt>mm/piksel</dt><dd className="num">{fmt(d.method === 'linear_regression' ? d.slope_a : d.mm_per_pixel, 6)}</dd></div>
-          {d.method === 'linear_regression' && <div><dt>b (mm)</dt><dd className="num">{fmt(d.intercept_b_mm, 4)}</dd></div>}
-          <div><dt>Kaynak</dt><dd>{d.target_label} · {d.image_name}</dd></div>
+          <div><dt>Yöntem</dt><dd>{METHODS[s.method] ?? s.method}</dd></div>
+          <div><dt>mm/piksel</dt><dd className="num">{fmt(s.k, 6)}</dd></div>
+          {s.method === 'linear_regression' && <div><dt>b (mm)</dt><dd className="num">{fmt(s.b, 4)}</dd></div>}
+          <div><dt>Kaynak</dt><dd>{d.target_name} · {d.image_name}</dd></div>
           {d.image_size_px && <div><dt>Çözünürlük</dt><dd className="num">{d.image_size_px.join(' × ')} px</dd></div>}
-          {d.saved_at && <div><dt>Kayıt</dt><dd className="num">{d.saved_at.replace('T', ' ').slice(0, 16)}</dd></div>}
+          {savedAt && <div><dt>Kayıt</dt><dd className="num">{savedAt.replace('T', ' ').slice(0, 16)}</dd></div>}
         </dl>
       )}
       {cal.status === 'none' && (
@@ -162,15 +164,7 @@ function MeasurementResult({ result: r }) {
   const point = (p) => (p ? `(${fmt(p[0], 1)}, ${fmt(p[1], 1)})` : '-')
   return (
     <>
-      {r.scale_note && <p className="notice info">{r.scale_note}</p>}
-      {r.quality_check && (
-        <div className={`notice ${r.quality_check.passed ? 'success' : 'warning'}`}>
-          <span>Kalite kontrol: {r.quality_check.passed ? 'Uygun' : 'Uygun değil'}</span>
-          {r.quality_check.reasons?.length > 0 && (
-            <ul>{r.quality_check.reasons.map((x) => <li key={x}>{x}</li>)}</ul>
-          )}
-        </div>
-      )}
+      {r.warnings?.map((w) => <p className="notice warning" key={w}>{w}</p>)}
 
       <div className="kpis">
         <Kpi label="En ince nokta t_min" value={fmt(r.min_thickness_mm, 3)} unit="mm" sub={`θ_min = ${fmt(r.min_thickness_angle_deg, 1)}°`} accent />
@@ -213,8 +207,14 @@ function MeasurementResult({ result: r }) {
             <div><dt>Kesit ID</dt><dd>{r.section_id}</dd></div>
             <div><dt>Kesit tarihi</dt><dd className="num">{r.section_date}</dd></div>
             <div><dt>Görüntü</dt><dd>{r.image_name}</dd></div>
+            <div><dt>Görüntü boyutu</dt><dd className="num">{r.image_size_px?.join(' × ')} px</dd></div>
             <div><dt>Kalibrasyon yöntemi</dt><dd>{METHODS[r.calibration?.method] ?? r.calibration?.method}</dd></div>
             <div><dt>Kullanılan mm/piksel</dt><dd className="num">{fmt(r.calibration?.mm_per_pixel, 6)}</dd></div>
+            {r.calibration?.method === 'linear_regression' && (
+              <div><dt>Kesişim b (mm)</dt><dd className="num">{fmt(r.calibration.intercept_b_mm, 4)}</dd></div>
+            )}
+            <div><dt>Çözünürlük çarpanı</dt><dd className="num">{fmt(r.calibration?.resolution_scale, 4)}</dd></div>
+            <div><dt>Kalibrasyon görüntüsü</dt><dd>{r.calibration?.calibration_image}</dd></div>
           </dl>
         </section>
       </div>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { api, fmt, METHODS } from './api.js'
+import { api, fmt, profileScale, METHODS } from './api.js'
 import CalibrationPanel from './CalibrationPanel.jsx'
 import MeasurementPanel from './MeasurementPanel.jsx'
 
@@ -66,10 +66,10 @@ export default function App() {
 }
 
 function CalibrationChip({ cal }) {
-  const d = cal.data
+  const s = cal.data && profileScale(cal.data)
   const text = {
     loading: 'Yükleniyor',
-    ok: d && `${METHODS[d.method] ?? d.method} · ${fmt(d.method === 'linear_regression' ? d.slope_a : d.mm_per_pixel, 6)} mm/piksel`,
+    ok: s && `${METHODS[s.method] ?? s.method} · ${fmt(s.k, 6)} mm/piksel`,
     none: 'Yok, önce kalibre edin',
     error: 'Arka uca ulaşılamadı',
   }[cal.status]

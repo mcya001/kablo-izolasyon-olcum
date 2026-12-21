@@ -58,3 +58,12 @@ export function useAction() {
 }
 
 export const METHODS = { mean_ratio: 'Ortalama oran', linear_regression: 'Doğrusal regresyon' }
+
+// calibration.json içinden seçili yöntemin katsayıları: ortalama oranda b = 0.
+export function profileScale(cal) {
+  const method = cal.selected_method
+  const lr = cal.linear_regression ?? {}
+  return method === 'linear_regression'
+    ? { method, k: lr.slope_a, b: lr.intercept_b_mm }
+    : { method, k: cal.mean_ratio?.mm_per_pixel, b: 0 }
+}

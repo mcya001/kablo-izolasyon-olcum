@@ -27,7 +27,7 @@ export default function CalibrationPanel({ onSaved, onGoMeasure }) {
 
   const calibrate = () =>
     run('run', async () => {
-      const body = { image_name: image.image_name, target_label: target, known_diameters_mm: known, method }
+      const body = { image_name: image.image_name, target_name: target, known_diameters_mm: known, method }
       const r = await api('/api/calibration/run', { method: 'POST', body })
       setResult({ ...r, overlay_url: withStamp(r.overlay_url), plot_url: withStamp(r.plot_url) })
       setSaved(null)
@@ -157,7 +157,12 @@ function CalibrationResult({ result, method }) {
           ['MAE (mm)', fmt(lr.mae_mm, 4)],
           ['RMSE (mm)', fmt(lr.rmse_mm, 4)],
           ['Maks. hata (%)', fmt(lr.max_error_pct, 3)],
-          ...(lr.k_origin != null ? [['Orijinden k (mm/piksel)', fmt(lr.k_origin, 6)]] : []),
+          ...(lr.origin_fit
+            ? [
+                ['Orijinden k_reg (mm/piksel)', fmt(lr.origin_fit.k_reg, 6)],
+                ['k_reg MAE (mm)', fmt(lr.origin_fit.mae_mm, 4)],
+              ]
+            : []),
         ]} />
       </div>
 
@@ -179,19 +184,24 @@ function CalibrationResult({ result, method }) {
               </tr>
             </thead>
             <tbody>
-              {result.circles.map((c) => (
-                <tr key={c.true_mm}>
-                  <td>{fmt(c.true_mm, 2)}</td>
-                  <td>{fmt(c.diameter_px, 1)}</td>
-                  <td>{fmt(c.k_ratio, 6)}</td>
-                  <td>{fmt(c.mean_ratio_pred_mm, 3)}</td>
-                  <td>{fmt(c.mean_ratio_abs_err_mm, 4)}</td>
-                  <td>{fmt(c.mean_ratio_err_pct, 3)}</td>
-                  <td>{fmt(c.regression_pred_mm, 3)}</td>
-                  <td>{fmt(c.regression_abs_err_mm, 4)}</td>
-                  <td>{fmt(c.regression_err_pct, 3)}</td>
-                </tr>
-              ))}
+              {/* circles, k_values ve per_circle dizileri aynı sırada (küçükten büyüğe) gelir. */}
+              {result.circles.map((c, i) => {
+                const m = mr.per_circle?.[i] ?? {}
+                const g = lr.per_circle?.[i] ?? {}
+                return (
+                  <tr key={c.true_mm}>
+                    <td>{fmt(c.true_mm, 2)}</td>
+                    <td>{fmt(c.diameter_px, 1)}</td>
+                    <td>{fmt(mr.k_values?.[i], 6)}</td>
+                    <td>{fmt(m.predicted_mm, 3)}</td>
+                    <td>{fmt(m.abs_error_mm, 4)}</td>
+                    <td>{fmt(m.error_pct, 3)}</td>
+                    <td>{fmt(g.predicted_mm, 3)}</td>
+                    <td>{fmt(g.abs_error_mm, 4)}</td>
+                    <td>{fmt(g.error_pct, 3)}</td>
+                  </tr>
+                )
+              })}
             </tbody>
           </table>
         </div>
