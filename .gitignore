@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Çalışma zamanı çıktıları
+outputs/
+backend/uploads/
+
+# İşletim sistemi ve editör
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
