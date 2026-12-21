@@ -149,12 +149,12 @@ def linear_regression_method(d_px: np.ndarray, d_mm: np.ndarray) -> dict:
     }
 
 
-def _clean(value):
+def clean_json(value):
     """NumPy türlerini JSON'a uygun Python türlerine çevirir, 6 anlamlı basamağa yuvarlar."""
     if isinstance(value, dict):
-        return {k: _clean(v) for k, v in value.items()}
+        return {k: clean_json(v) for k, v in value.items()}
     if isinstance(value, (list, tuple, np.ndarray)):
-        return [_clean(v) for v in value]
+        return [clean_json(v) for v in value]
     if isinstance(value, (bool, np.bool_)):
         return bool(value)
     if isinstance(value, (float, np.floating)):
@@ -176,7 +176,7 @@ def calibrate(
     d_mm = np.array([mm for mm, _ in pairs], dtype=np.float64)
     d_px = np.array([c.diameter_px for _, c in pairs])
     h, w = image.shape[:2]
-    return _clean(
+    return clean_json(
         {
             "image_name": image_name,
             "image_size_px": [w, h],

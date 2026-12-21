@@ -3,6 +3,8 @@
 OpenCV putText Türkçe karakter çizemediği için görseller Matplotlib ('Agg'
 arka ucu, ekran gerektirmez) ile üretilir.
 """
+import textwrap
+
 import cv2
 import matplotlib
 
@@ -10,6 +12,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.patches import Circle as CirclePatch  # noqa: E402
+
+from .geometry import point_at  # noqa: E402
 
 METHOD_LABELS = {"mean_ratio": "Ortalama oran", "linear_regression": "Doğrusal regresyon"}
 COLORS = {"mean_ratio": "#1f6feb", "linear_regression": "#d1731a"}
@@ -70,4 +74,64 @@ def save_detection_image(image: np.ndarray, calib: dict, path) -> None:
     ax.set_axis_off()
     fig.tight_layout(pad=0)
     fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
+def save_measurement_image(image: np.ndarray, result: dict, geometry: dict, path) -> None:
+    """Açıklamalı kesit görseli: dış sınır mavi, iç sınır kırmızı, O1, O2, N ölçüm çizgisi,
+    vurgulu t_min ve sağda değer tablosu."""
+    o1x, o1y, r_out = geometry["outer_circle"]
+    o2x, o2y, _ = geometry["inner_circle"]
+    h, w = image.shape[:2]
+    pad = 0.35 * r_out
+    fig, (ax, side) = plt.subplots(1, 2, figsize=(13, 8), gridspec_kw={"width_ratios": [3, 1.25]})
+    ax.imshow(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
+    ax.set_xlim(max(0, o1x - r_out - pad), min(w, o1x + r_out + pad))
+    ax.set_ylim(min(h, o1y + r_out + pad), max(0, o1y - r_out - pad))
+    for key, color, label in (("outer_points", "#1f6feb", "Dış sınır"), ("inner_points", "#e5383b", "İç sınır")):
+        pts = np.vstack([geometry[key], geometry[key][:1]])
+        ax.plot(pts[:, 0], pts[:, 1], color=color, lw=1.3, label=label)
+    ax.plot(o1x, o1y, "+", color="#1f6feb", ms=16, mew=2.5, label="O1 dış merkez")
+    ax.plot(o2x, o2y, "x", color="#e5383b", ms=11, mew=2.5, label="O2 iç merkez")
+
+    rows = []
+    for i, (a, ri, ro, t) in enumerate(zip(geometry["angles_deg"], geometry["r_in_px"], geometry["r_out_px"],
+                                           result["thickness_measurements_mm"])):
+        is_min = i == 0  # ölçümler θ_min'den başlar
+        color = "#ff8f00" if is_min else "#00c853"
+        p_in, p_out = point_at((o2x, o2y), ri, a), point_at((o2x, o2y), ro, a)
+        ax.plot([o2x, p_in[0]], [o2y, p_in[1]], ":", color=color, lw=1)
+        ax.plot([p_in[0], p_out[0]], [p_in[1], p_out[1]], color=color, lw=4 if is_min else 2.5)
+        lx, ly = point_at((o2x, o2y), ro + 0.16 * r_out, a)
+        ax.text(lx, ly, f"{t:.3f} mm", ha="center", va="center", fontsize=9, fontweight="bold" if is_min else None,
+                bbox={"facecolor": "white", "alpha": 0.85, "edgecolor": color, "boxstyle": "round,pad=0.25"})
+        rows.append(f"{i + 1:>2}  {a:6.1f}°  {t:7.3f} mm" + ("  t_min" if is_min else ""))
+    ax.legend(loc="lower right", fontsize=8, framealpha=0.9)
+    ax.set_title(f"{result['image_name']}   Kesit: {result['section_id'] or '-'}", fontsize=11)
+    ax.set_axis_off()
+
+    cal = result["calibration"]
+    summary = [
+        f"Dış çap        {result['outer_diameter_mm']:.3f} mm",
+        f"İç çap         {result['inner_diameter_mm']:.3f} mm",
+        f"Eksen kaçıklığı {result['eccentricity_mm']:.3f} mm",
+        f"t_min          {result['min_thickness_mm']:.3f} mm",
+        f"θ_min          {result['min_thickness_angle_deg']:.1f}°",
+        f"t_maks         {result['max_thickness_mm']:.3f} mm",
+        f"t_ort          {result['mean_thickness_mm']:.3f} mm",
+        "",
+        f"Yöntem: {METHOD_LABELS[cal['method']]}",
+        f"m = {cal['mm_per_pixel']:.6f} mm/px",
+        f"b = {cal['intercept_b_mm']:+.4f} mm",
+        f"Çözünürlük oranı: {cal['resolution_scale']:g}",
+        "",
+        f"N = {result['n_measurements']} ölçüm (θ_min'den {360 / result['n_measurements']:g}° arayla)",
+        *rows,
+    ]
+    if cal["scale_note"]:
+        summary += ["", *textwrap.wrap(f"Ölçek notu: {cal['scale_note']}", 38)]
+    side.text(0, 1, "\n".join(summary), va="top", ha="left", family="DejaVu Sans Mono", fontsize=9.5)
+    side.set_axis_off()
+    fig.tight_layout()
+    fig.savefig(path, dpi=120)
     plt.close(fig)

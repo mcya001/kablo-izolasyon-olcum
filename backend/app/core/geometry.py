@@ -1,5 +1,20 @@
-"""Geometri yardımcıları: kontur noktalarına çember uydurma."""
+"""Geometri yardımcıları: kontur noktalarına çember uydurma ve açı hesapları.
+
+Açı kuralı: 0° sağ yön, saat yönünün tersi pozitif (ekranda görüldüğü gibi). Görüntüde
+y ekseni aşağı baktığı için açı atan2(-dy, dx) ile hesaplanır.
+"""
 import numpy as np
+
+
+def polar_angle_deg(dx, dy):
+    """Merkeze göre (dx, dy) farkının açısı, [0, 360) derece."""
+    return np.degrees(np.arctan2(-np.asarray(dy), np.asarray(dx))) % 360
+
+
+def point_at(center, radius, angle_deg):
+    """Merkezden verilen açı ve uzaklıktaki noktanın görüntü koordinatı (x, y)."""
+    a = np.radians(angle_deg)
+    return center[0] + radius * np.cos(a), center[1] - radius * np.sin(a)
 
 
 def fit_circle(points: np.ndarray) -> tuple[float, float, float]:

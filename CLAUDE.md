@@ -79,9 +79,11 @@ docker compose up --build
 ## Teknik notlar ve varsayımlar
 
 - Kalibrasyon görüntüleri 2560x2560, `cable_1.jpeg` ve `cable_2.jpeg` 2048x2048 pikseldir. Arka plandaki toz lekeleri iki grupta aynı oransal konumda göründüğü için aynı kamera ve görüş alanı varsayılır; ölçümde mm/piksel değeri çözünürlük oranıyla (2560/2048 = 1.25) ölçeklenir ve çıktıda belirtilir.
-- `cable_3.jpg` (643x626) farklı bir kurulumdan geliyor; ölçeği kalibrasyonla doğrulanamaz, sonuçları uyarıyla raporlanır.
-- Regresyon modelinde (D_mm = a·D_px + b) çaplara a ve b birlikte uygulanır. Kalınlık ve eksen kaçıklığı gibi iki kenar ya da nokta arasındaki farklarda b'nin yaklaşık sadeleştiği varsayılır ve yalnızca a kullanılır.
+- `cable_3.jpg` (643x626) farklı en-boy oranında; aynı kameranın doğal çözünürlükte kırpılmış görüntüsü varsayılır (ölçek 1.0) ve `scale_note` ile bildirilir. Bu varsayımla dış çap 4.09 mm, iç çap 2.12 mm çıkar; 4 mm² som telli kabloyla uyumludur.
+- Regresyon modelinde (D_mm = a·D_px + b) b, aydınlık arka planın koyu bölgeye taşmasını temsil eder (koyu bölgeler her kenarda yaklaşık 2.4 px küçük görünür; eşik orta noktada olduğu için eşikten gelmez). Kablo görüntüleri aynı ışıkla çekildiği için: dış çap = a·D + b, iç çap (aydınlık delik) = a·D - b, kalınlık = a·t + b, eksen kaçıklığı = a·e (merkezler simetrik kaydığı için b yok). a çözünürlük oranıyla ölçeklenir, b mm cinsinden olduğu için değişmez. Ortalama oranda tüm uzunluklar k̄ ile çevrilir.
+- Kenar düzeltmesi: kontur sınır piksellerinin merkezinden geçer. Koyu bölgenin dış konturunda yarıçap +0.5 px; OpenCV delik konturunu çevreleyen koyu piksellerden çizdiği için delik yarıçapı -0.5 px.
+- cable_1 ve cable_2 için 1.25 ölçeği toz lekeleriyle doğrulandı (`backend/scripts/check_resolution_scale.py`).
 - Kalınlık profili iletken merkezi O2'den çıkan ışınlarla ölçülür. Açı kuralı: 0° sağ yön, saat yönünün tersi pozitif (ekranda görüldüğü gibi).
 - OpenCV `putText` Türkçe karakterleri çizemediği için açıklamalı görseller Matplotlib ile ('Agg' arka ucu) üretilir.
 - `cable_1.jpeg` iç kenarında yerel çentik ve çıkıntılar var. Bunlar gerçek geometri sayılır: merkez ve çap çember uydurmayla, t_min ise ışın profilinden bulunur.
-- Kamera tam dik olmadığından halkanın iç duvarı gri bir hilal olarak görünür. Eşik, siyah üst yüzeyi bu gri bölgeden ayıracak biçimde seçilmelidir.
+- Kamera tam dik olmadığından halkanın iç duvarı gri bir hilal olarak görünür. Eşik, siyah üst yüzeyi bu gri bölgeden ayıracak biçimde seçilmelidir: iki aşamalı Otsu, kalın gri bölge koyu alanın en az %1'iyse onu maskeden çıkarır; cable_3'te (gri halka) devreye girmez.
