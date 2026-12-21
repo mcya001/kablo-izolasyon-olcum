@@ -11,7 +11,7 @@ Kapsam: ölçüm görüntüleri `cable_1.jpeg`, `cable_2.jpeg` ve `cable_3.jpg` 
 | 0 | Proje iskeleti ve plan | CLAUDE.md, docs/PLAN.md, README, .gitignore, requirements, Vite iskeleti, örnek görüntüler | Proje iskeleti ve çalışma planı oluşturuldu | 10:52 | Tamamlandı |
 | 1 | Kalibrasyon çekirdeği | core/geometry.py, core/calibration.py, core/visualize.py, calibration.json, kalibrasyon grafiği | Kalibrasyon modülü eklendi | 11:05 | Tamamlandı |
 | 2 | Som telli ölçüm çekirdeği | core/measurement.py, core/visualize.py, measurement.json, açıklamalı görsel | Som telli kablo ölçüm modülü eklendi | 11:40 | Tamamlandı |
-| 3 | FastAPI arka uç | app/main.py, app/schemas.py, app/settings.py | FastAPI arka uç servisleri eklendi | 11:52 | Bekliyor |
+| 3 | FastAPI arka uç | app/main.py, app/schemas.py, app/settings.py | FastAPI arka uç servisleri eklendi | 11:52 | Tamamlandı |
 | 4 | React operatör arayüzü | frontend/src (Kalibrasyon ve Ölçüm ekranları) | React operatör arayüzü eklendi | 12:00 | Paralel oturumda |
 | 5 | Docker ve testler (bonus) | Dockerfile'lar, docker-compose.yml, backend/tests | Docker desteği eklendi; Birim testleri eklendi | 12:05 | Sekme 2'de (Docker ve backend/tests) |
 | 6 | README ve örnek çıktılar | README.md, examples/ | README ve örnek çıktılar eklendi | 12:10 | examples/ eklendi ("Örnek çıktılar eklendi"); README bölümleri bekliyor |
@@ -71,6 +71,8 @@ cable_3 sonuçları 4 mm² som telli kabloyla (iletken 2.26 mm, nominal izolasyo
 | POST /api/measurement/report | measurement.json, CSV ve açıklamalı görseli dışa aktarır |
 
 Statik dosyalar: `/files/data` ve `/files/outputs`.
+
+Uygulama notları: yanıtlar `calibrate()` ve `measure_cable()` çıktısıdır, API yalnızca `overlay_url`, `plot_url`, `annotated_url`, `json_url`, `csv_url`, `image_url` alanlarını ekler. `settings.py`, `DATA_DIR` ve `OUTPUT_DIR` ortam değişkenlerini okur; `data/` salt okunurdur, yüklemeler `outputs/uploads/<kind>/` altına yazılır. Hatalar Türkçe `detail` ile döner (404 aktif profil yok, 409 sıra hatası, 422 geçersiz girdi ya da tespit hatası). Son kalibrasyon ve ölçüm bellekte tutulur (tek operatör varsayımı). Doğrulama: ayrı portta ve geçici `OUTPUT_DIR` ile tüm akış (Görüntü Al, Kalibre Et, Kaydet, aktif profil, Hesapla, Rapor Oluştur, dosya yükleme) denendi; ölçüm sonuçları komut satırıyla birebir aynı.
 
 ### Aşama 4: React operatör arayüzü
 İki sekme: Kalibrasyon ve Som Telli Ölçüm. Butonlar: Görüntü Al, Kalibre Et, Kaydet / Ölçüme Aktar, Yenile, Hesapla, Rapor Oluştur. Vite proxy, `/api` ve `/files` isteklerini 8000 portuna yönlendirir.
