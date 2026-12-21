@@ -47,7 +47,8 @@ kablo-izolasyon-olcum/
 │   │   ├── schemas.py            Pydantic istek ve yanıt modelleri
 │   │   ├── settings.py           yollar ve sabitler
 │   │   └── core/
-│   │       ├── geometry.py       çember uydurma, açı yardımcıları
+│   │       ├── image_io.py       Türkçe karakterli yollarda görüntü okuma
+│       ├── geometry.py       çember uydurma, açı yardımcıları
 │   │       ├── calibration.py    daire tespiti ve iki kalibrasyon yöntemi
 │   │       ├── measurement.py    halka sınırları, O1/O2, kalınlık profili
 │   │       └── visualize.py      kalibrasyon grafiği ve açıklamalı görsel
